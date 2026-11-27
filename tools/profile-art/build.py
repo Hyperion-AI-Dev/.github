@@ -45,7 +45,7 @@ ICON_COLORS = {
     "nginx": "009639", "opentofu": "FFDA18", "terraform": "844FBA", "ansible": "E6EDF3",
     "githubactions": "2088FF", "azuredevops": "0078D7", "turborepo": "EF4444",
     "keycloak": "E6EDF3", "openid": "F78C40", "sentry": "E6EDF3", "posthog": "F9BD2B",
-    "prometheus": "E6522C", "grafana": "F46800", "github": "E6EDF3",
+    "prometheus": "E6522C", "grafana": "F46800",
 }
 
 TOOL_ICONS = {
@@ -66,19 +66,6 @@ TOOL_ICONS = {
     "Keycloak": "keycloak", "OpenID Connect": "openid", "Sentry": "sentry",
     "PostHog": "posthog", "Prometheus": "prometheus", "Grafana": "grafana",
 }
-
-STACK = [
-    ("Languages", ["TypeScript", "JavaScript", "Python", "PHP", "Bash", "SQL"]),
-    ("Frontend", ["React", "Next.js", "Astro", "Tailwind CSS", "shadcn/ui", "Vite", "Playwright"]),
-    ("Backend", ["Node.js", "FastAPI", "Laravel", "Celery", "Pydantic", "REST & webhooks"]),
-    ("Data", ["PostgreSQL", "Redis", "SQLite", "Supabase", "ETL pipelines", "Scrapers & feeds"]),
-    ("AI models & protocols", ["Claude", "Anthropic SDK", "OpenAI", "MCP", "RAG", "Evals"]),
-    ("Agent frameworks", ["LangGraph", "LangChain", "CopilotKit", "LiveKit", "Vercel AI SDK"]),
-    ("Cloud", ["Azure", "AWS", "Cloudflare", "Vercel", "Linux"]),
-    ("Containers", ["Docker", "Docker Swarm", "Kubernetes", "Helm", "Traefik", "Nginx"]),
-    ("IaC & CI/CD", ["OpenTofu", "Terraform", "Ansible", "GitHub Actions", "Azure DevOps", "Turborepo"]),
-    ("Auth & observability", ["Keycloak", "OpenID Connect", "Sentry", "PostHog", "Prometheus", "Grafana"]),
-]
 
 TOOLBOX = [
     "TypeScript", "Python", "PHP", "React", "Next.js", "Astro", "FastAPI", "Laravel", "Celery",
@@ -102,12 +89,6 @@ SERVICES = [
     ("infra-systems", "Infra systems", "Cloud migration, hosting and monitoring your own team can run.", "server"),
     ("internal-tools", "Internal tools", "Spreadsheet steps replaced with tools built for your process.", "wrench"),
     ("cta", "Not sure where to start?", "Tell us which work eats your team's time. We'll map it on a call.", "arrow"),
-]
-
-REPOS = [
-    ("ai-crm-agent", "Claude agents with MCP tools and CRM integration. Three-layer memory, confirmation-gated writes, audit log.", "TypeScript · MCP"),
-    ("ai-pipeline-system", "Async Python pipelines at scale: FastAPI, Celery, Redis, a dead-letter queue and structured logs.", "Python · Celery"),
-    ("ai-tax-system", "AI tax-return processing for CPA firms: OCR, Claude extraction, confidence-gated review and export.", "TypeScript · Claude"),
 ]
 
 GLYPHS = {
@@ -346,27 +327,6 @@ def org_process() -> str:
     return svg(w, h, body, css, "How we work: discovery, fixed-scope plan, 2–3 week pilot, build and hand over.")
 
 
-def org_stack() -> str:
-    w, col_w, gap = 880, 433, 14
-    inner = col_w - 40
-    blocks, y = "", 0
-    for row in range(0, len(STACK), 2):
-        pair = STACK[row:row + 2]
-        laid = []
-        for title, items in pair:
-            chips, ch = flow(items, 0, 0, inner)
-            laid.append((title, items, chips, ch))
-        card_h = 20 + 22 + 16 + max(ch for *_, ch in laid) + 20
-        for col, (title, items, chips, ch) in enumerate(laid):
-            x = col * (col_w + gap)
-            blocks += card(x + 0.5, y + 0.5, col_w - 1, card_h - 1, 12)
-            blocks += t(x + 20, y + 36, esc(title.upper()), 12, TEXT, 600, cls="m", extra=' letter-spacing="1"')
-            blocks += t(x + col_w - 20, y + 36, f"{len(items):02d}", 11.5, DIM, cls="m", anchor="end")
-            blocks += f'<g transform="translate({x + 20} {y + 56})">{chips}</g>'
-        y += card_h + gap
-    return svg(w, y - gap, blocks, title="Stack: languages, frontend, backend, data, AI, agent frameworks, cloud, containers, IaC and observability.")
-
-
 def certs() -> str:
     w, h = 880, 250
     n = len(CERTS)
@@ -388,19 +348,6 @@ def certs() -> str:
         body += lines(cx, 160, name, 14.5, TEXT, 20, weight=600, anchor="middle")
         body += t(cx, 222, esc(issuer), 11.5, "#8b9a92", cls="m", anchor="middle")
     return svg(w, h, body, title="Certifications: Azure Developer Associate, Azure Administrator Associate, Azure Fundamentals, CKAD, IBM Certified Associate Developer.")
-
-
-def org_repo(name, desc, tags) -> str:
-    w, h = 286, 190
-    body = (
-        card(0.5, 0.5, w - 1, h - 1, 12)
-        + icon("github", 20, 20, 18)
-        + t(48, 34, esc(name), 15, ACCENT, 600, cls="m")
-        + lines(20, 66, wrap(desc, 36), 13.5, MUTED, 20)
-        + t(20, 152, "reference architecture", 11.5, DIM, cls="m")
-        + t(20, 172, esc(tags), 11.5, "#8b9a92", cls="m")
-    )
-    return svg(w, h, body, title=f"{name}: {desc}")
 
 
 def founder() -> str:
@@ -596,15 +543,12 @@ def build(org_dir: Path, personal_dir: Path) -> None:
     org = {
         "hero.svg": org_hero(),
         "process.svg": org_process(),
-        "stack.svg": org_stack(),
         "certs.svg": certs_svg,
         "founder.svg": founder(),
         "cta.svg": cta(),
     }
     for slug, title, desc, g in SERVICES:
         org[f"service-{slug}.svg"] = org_service(slug, title, desc, g)
-    for name, desc, tags in REPOS:
-        org[f"repo-{name}.svg"] = org_repo(name, desc, tags)
     personal = {
         "hero.svg": personal_hero(),
         "stats.svg": stats(),

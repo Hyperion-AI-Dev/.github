@@ -30,23 +30,9 @@ Hyperion AI is a small, founder-led engineering studio from Kaunas, Lithuania. W
 
 <img src="./assets/process.svg" alt="1. Discovery call. 2. Fixed-scope plan, agreed in writing. 3. 2–3 week pilot on your real data. 4. Build and hand over: your cloud, you own the code." width="100%">
 
-## Stack
-
-<img src="./assets/stack.svg" alt="Stack: TypeScript, Python, PHP, React, Next.js, Astro, FastAPI, Laravel, PostgreSQL, Redis, Claude, MCP, LangGraph, CopilotKit, LiveKit, Azure, AWS, Cloudflare, Docker, Kubernetes, OpenTofu, Terraform, Ansible, GitHub Actions and more." width="100%">
-
 ## Certified
 
 <img src="./assets/certs.svg" alt="Certifications: Azure Developer Associate, Azure Administrator Associate, Azure Fundamentals, CKAD, IBM Certified Associate Developer." width="100%">
-
-## Open source
-
-Reference architectures you can fork and adapt.
-
-<p>
-  <a href="https://github.com/Hyperion-AI-Dev/ai-crm-agent"><img src="./assets/repo-ai-crm-agent.svg" alt="ai-crm-agent" width="32%"></a>
-  <a href="https://github.com/Hyperion-AI-Dev/ai-pipeline-system"><img src="./assets/repo-ai-pipeline-system.svg" alt="ai-pipeline-system" width="32%"></a>
-  <a href="https://github.com/Hyperion-AI-Dev/ai-tax-system"><img src="./assets/repo-ai-tax-system.svg" alt="ai-tax-system" width="32%"></a>
-</p>
 
 ## Who you'll work with
 

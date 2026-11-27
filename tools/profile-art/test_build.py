@@ -34,10 +34,9 @@ class BuildTest(unittest.TestCase):
         org = {p.name for p in self.org.glob("*.svg")}
         personal = {p.name for p in self.personal.glob("*.svg")}
         self.assertTrue(
-            {"hero.svg", "process.svg", "stack.svg", "certs.svg", "founder.svg", "cta.svg"} <= org, org
+            {"hero.svg", "process.svg", "certs.svg", "founder.svg", "cta.svg"} <= org, org
         )
         self.assertTrue(any(n.startswith("service-") for n in org))
-        self.assertTrue(any(n.startswith("repo-") for n in org))
         self.assertTrue(
             {"hero.svg", "stats.svg", "certs.svg", "build.svg", "work.svg", "quotes.svg", "toolbox.svg"} <= personal,
             personal,
